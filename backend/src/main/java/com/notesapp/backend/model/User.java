@@ -1,5 +1,6 @@
 package com.notesapp.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -11,27 +12,26 @@ public class User {
     @Column(name = "user_id")
     private Long userId;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, length = 100)
     private String username;
 
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(nullable = false, length = 200)
+    @Column(nullable = false)
     private String password;
 
+    // Supabase public URL will be stored here
+    @Column(name = "avatar_url")
+    @JsonProperty("avatar_url")
+    private String avatarUrl;
 
+    // simple backend-generated token
+    @Column(name = "token")
+    private String token;
 
-    // --- Constructors ---
-    public User() {}
+    // ======== GETTERS & SETTERS ========
 
-    public User(String username, String email, String password) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
-    }
-
-    // --- Getters & Setters ---
     public Long getUserId() {
         return userId;
     }
@@ -64,5 +64,19 @@ public class User {
         this.password = password;
     }
 
-    
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
 }
